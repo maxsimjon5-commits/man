@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дар бораи ман — Абдурахмон</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --surface: #111118;
+            --surface2: #18181f;
+            --border: rgba(255,255,255,0.07);
+            --accent: #c8f04a;
+            --accent2: #7c3aed;
+            --text: #f0f0f5;
+            --muted: #8888a0;
+            --glow: rgba(200,240,74,0.18);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body { height: 100%; }
+
+        body {
+            min-height: 100vh;
+            background: var(--bg);
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 50% at 80% 10%, rgba(124,58,237,0.1) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 40% at 10% 90%, rgba(200,240,74,0.07) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 520px;
+            margin: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--muted);
+            animation: slideUp 0.4s cubic-bezier(.22,1,.36,1) both;
+        }
+
+        .breadcrumb a {
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .breadcrumb a:hover { color: var(--accent); }
+        .breadcrumb .sep { opacity: 0.4; }
+        .breadcrumb .current { color: var(--text); }
+
+        /* Main card */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            animation: slideUp 0.6s cubic-bezier(.22,1,.36,1) 0.1s both;
+        }
+
+        /* Card top bar */
+        .card-top {
+            padding: 1.75rem 2rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        .card-top::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent2), var(--accent));
+        }
+
+        .card-top h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text);
+        }
+
+        .card-top .subtitle {
+            margin-top: 0.4rem;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        /* Info list */
+        .info-list {
+            padding: 0.5rem 0;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.2s;
+            animation: fadeIn 0.5s ease both;
+        }
+
+        .info-row:last-child { border-bottom: none; }
+        .info-row:hover { background: var(--surface2); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
+        .info-row:nth-child(1) { animation-delay: 0.2s; }
+        .info-row:nth-child(2) { animation-delay: 0.28s; }
+        .info-row:nth-child(3) { animation-delay: 0.36s; }
+        .info-row:nth-child(4) { animation-delay: 0.44s; }
+        .info-row:nth-child(5) { animation-delay: 0.52s; }
+
+        .info-icon {
+            width: 36px; height: 36px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+
+        .info-content {
+            flex: 1;
+        }
+
+        .info-label {
+            font-size: 0.72rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .info-value {
+            font-size: 0.95rem;
+            color: var(--text);
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .info-value.highlight {
+            color: var(--accent);
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Skills / Tags */
+        .tags-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            animation: slideUp 0.6s cubic-bezier(.22,1,.36,1) 0.2s both;
+        }
+
+        .tags-section h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 0.4rem 0.9rem;
+            font-size: 0.82rem;
+            color: var(--text);
+            transition: all 0.2s;
+            cursor: default;
+            animation: popIn 0.4s cubic-bezier(.34,1.56,.64,1) both;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+
+        .tag:nth-child(1) { animation-delay: 0.3s; }
+        .tag:nth-child(2) { animation-delay: 0.38s; }
+        .tag:nth-child(3) { animation-delay: 0.46s; }
+        .tag:nth-child(4) { animation-delay: 0.54s; }
+        .tag:nth-child(5) { animation-delay: 0.62s; }
+
+        .tag:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .tag .dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            flex-shrink: 0;
+        }
+
+        /* Age display */
+        .age-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            animation: slideUp 0.6s cubic-bezier(.22,1,.36,1) 0.3s both;
+        }
+
+        .age-display {
+            background: linear-gradient(135deg, var(--accent2), var(--accent));
+            border-radius: 14px;
+            padding: 0.75rem 1rem;
+            text-align: center;
+            min-width: 72px;
+        }
+
+        .age-display .num {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #000;
+            line-height: 1;
+        }
+
+        .age-display .word {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: rgba(0,0,0,0.6);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 0.2rem;
+        }
+
+        .age-text {
+            flex: 1;
+        }
+
+        .age-text strong {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--text);
+            margin-bottom: 0.2rem;
+        }
+
+        .age-text span {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        /* Back button */
+        .btn-back {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font-family: 'Syne', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            animation: slideUp 0.6s cubic-bezier(.22,1,.36,1) 0.4s both;
+        }
+
+        .btn-back:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(200,240,74,0.08);
+        }
+
+        .arrow-left { transition: transform 0.2s; }
+        .btn-back:hover .arrow-left { transform: translateX(-4px); }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="1.html">Аввал</a>
+            <span class="sep">/</span>
+            <span class="current">Дар бораи ман</span>
+        </div>
+
+        <!-- Main Info Card -->
+        <div class="card">
+            <div class="card-top">
+                <h1>Дар бораи ман</h1>
+                <div class="subtitle">Маълумоти шахсӣ</div>
+            </div>
+            <div class="info-list">
+                <div class="info-row">
+                    <div class="info-icon">👤</div>
+                    <div class="info-content">
+                        <div class="info-label">Ном ва насаб</div>
+                        <div class="info-value">Абдурахмов Абдусаттор Абдучабборович</div>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-icon">📅</div>
+                    <div class="info-content">
+                        <div class="info-label">Санаи таввалуд</div>
+                        <div class="info-value">05 январи 2011</div>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-icon">🏫</div>
+                    <div class="info-content">
+                        <div class="info-label">Мактаб</div>
+                        <div class="info-value">Горки №1</div>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-icon">💻</div>
+                    <div class="info-content">
+                        <div class="info-label">Машғулият</div>
+                        <div class="info-value">Барои барномасозӣ ба илмхона меравам</div>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-icon">🚀</div>
+                    <div class="info-content">
+                        <div class="info-label">Касб</div>
+                        <div class="info-value highlight">Барномасоз</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Age Card -->
+        <div class="age-card">
+            <div class="age-display">
+                <div class="num" id="ageNum">15</div>
+                <div class="word">Сол</div>
+            </div>
+            <div class="age-text">
+                <strong>Синну сол</strong>
+                <span id="ageDays">Ҳисоб карда мешавад...</span>
+            </div>
+        </div>
+
+        <!-- Skills Tags -->
+        <div class="tags-section">
+            <h3>Ҳунарҳо ва манфиатҳо</h3>
+            <div class="tags">
+                <div class="tag"><span class="dot"></span> Барномасозӣ</div>
+                <div class="tag"><span class="dot"></span> HTML / CSS</div>
+                <div class="tag"><span class="dot"></span> JavaScript</div>
+                <div class="tag"><span class="dot"></span> Instagram</div>
+                <div class="tag"><span class="dot"></span> Технология</div>
+            </div>
+        </div>
+
+        <!-- Back Button -->
+        <a class="btn-back" href="1.html">
+            <span class="arrow-left">←</span>
+            Баргаштан ба аввал
+        </a>
+
+    </div>
+
+    <script>
+        // Calculate age dynamically
+        function calcAge() {
+            const birth = new Date(2011, 0, 5); // Jan 5, 2011
+            const now = new Date();
+
+            let years = now.getFullYear() - birth.getFullYear();
+            let months = now.getMonth() - birth.getMonth();
+            let days = now.getDate() - birth.getDate();
+
+            if (days < 0) { months--; }
+            if (months < 0) { years--; months += 12; }
+
+            const totalDays = Math.floor((now - birth) / (1000 * 60 * 60 * 24));
+
+            document.getElementById('ageNum').textContent = years;
+            document.getElementById('ageDays').textContent =
+                `Аллакай ${totalDays.toLocaleString()} рӯз зиндагӣ карда!`;
+        }
+
+        calcAge();
+    </script>
+</body>
+</html>
